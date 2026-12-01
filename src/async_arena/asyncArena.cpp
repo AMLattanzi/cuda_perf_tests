@@ -11,7 +11,7 @@
 #define GPU_DEVICE __device__
 #define GPU_GLOBAL __global__
 
-#define NTHREAD 256
+#define NTHREAD 1024 // warp size 32 x 32
 
 #define CUDA_CHECK(call)                                              \
   do {                                                                \
@@ -143,8 +143,9 @@ parallelFor (cudaStream_t stream,
              int n,
              F f)
 {
-  int nblock = (n + NTHREAD - 1) / NTHREAD;
-  parallelForKernel<<<nblock, NTHREAD, 0, stream>>>(n, f);
+  dim3 block(NTHREAD);
+  dim3 grid((n + block.x - 1)/block.x);
+  parallelForKernel<<<grid, block, 0, stream>>>(n, f);
 }
 
 
@@ -226,8 +227,12 @@ int
 main (int argc, char* argv[])
 {
   // Sizes
-  int n     = 1<<20;
+  int n     = 1<<21;
   int niter = (argc > 1) ? std::atoi(argv[1]) : 1000;
+
+  std::cout << "Number of cells: " << n << std::endl;
+  std::cout << "Number of threads: " << NTHREAD << std::endl;
+  std::cout << "Number of blocks: " << (n + NTHREAD - 1) / NTHREAD << std::endl;
 
   // Stream ordered allocation support
   int device, poolSupport;

@@ -20,8 +20,20 @@ Each case is wrapped in an NVTX range, so a timeline may be obtained with
 ```
 nsys profile -t cuda,nvtx -o asyncArena ./asyncArena.exe
 ```
-
-The following output is obtained on a single A100 GPU on the NERSC Perlmutter machine.
+and viewed with
 ```
-TBD
+nsys-ui asyncArena.nsys-rep
+```
+
+The following output is obtained on a single Tx 5070 GPU on a local machine.
+```
+Collecting data...
+Number of cells: 1048576
+Number of threads: 1024
+Number of blocks: 1024
+Array size (MB): 8, iterations: 1000
+Alloc before loop (async arena)        time (us): 48947 (48.947 per iter)
+Alloc inside loop (async arena)        time (us): 49211 (49.211 per iter)
+Alloc inside loop (async, threshold 0) time (us): 2391480 (2391.48 per iter)
+Alloc inside loop (cudaMalloc/Free)    time (us): 1031416 (1031.42 per iter)
 ```
