@@ -28,6 +28,7 @@ compilation.
 ```
 cuda_perf_tests/
 └── src
+    ├── async_arena
     ├── kernel_concur
     ├── lambda_kernel
     ├── matrix_add
