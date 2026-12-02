@@ -302,6 +302,22 @@ main (int argc, char* argv[])
     verifyData(stream, n, niter, d_data);
   }
 
+  // SYNC ARENA: cudaMalloc/cudaFree outside the loop
+  //==============================================================
+  {
+    SyncArena arena;
+
+    resetData(stream, n, d_data);
+    {
+        DeviceArray<double> tmp(n, &arena);
+        timeLoop("Alloc outside loop (cudaMalloc/Free)   ", stream, niter, [&] ()
+        {
+            addOne(stream, n, d_data, tmp.data());
+        });
+    }
+    verifyData(stream, n, niter, d_data);
+  }
+
   // SYNC ARENA: cudaMalloc/cudaFree inside the loop
   //==============================================================
   {

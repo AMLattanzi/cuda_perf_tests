@@ -142,7 +142,7 @@ main ()
   std::cout << "Lambda w/    shared compute time (ms): "
             << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
             << std::endl;
-  
+
   // Async copy D2H
   cudaMemcpyAsync(h_mat, d_out, size, cudaMemcpyDeviceToHost);
 

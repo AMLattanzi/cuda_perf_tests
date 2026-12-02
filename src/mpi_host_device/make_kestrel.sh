@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # module_restore
-# 
+#
 # ml PrgEnv-gnu
 # ml cuda
 # ml binutils

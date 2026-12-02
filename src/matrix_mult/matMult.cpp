@@ -69,14 +69,14 @@ matrixMultShared (int nrow,
   // Global index owned by this thread
   int grow = blockDim.y * blockIdx.y + threadIdx.y;
   int gcol = blockDim.x * blockIdx.x + threadIdx.x;
-  
+
   // Shared memory index inside the block
   int srow = threadIdx.y;
   int scol = threadIdx.x;
 
   // Sum on each thread
   double sum = 0.;
-  
+
   // Loop over tiles
   int ntiley = (nrow+TILEY-1)/TILEY;
   for (int itiley(0); itiley<ntiley; ++itiley) {
@@ -109,7 +109,7 @@ matrixMultShared (int nrow,
     for (int k(0); k<TILEY; ++k) {
       sum += shared_A[srow][k] + shared_B[k][scol];
     }
-    
+
     // Sync the threads
     __syncthreads();
   }
@@ -161,7 +161,7 @@ main ()
   int nrow = 1<<12;
   int ncol = 1<<12;
   int m_size = nrow * ncol * sizeof(double);
-  
+
   // Allocate host data
   double* hA;
   double* hB;
@@ -206,7 +206,7 @@ main ()
             << std::endl;
   //========================================================
 
-  
+
   // Test coalesced version
   //========================================================
   cudaDeviceSynchronize();
@@ -230,7 +230,7 @@ main ()
   cudaMemset(derr, 0, sizeof(int));
   //========================================================
 
-  
+
   // Test shared memory version
   //========================================================
   cudaDeviceSynchronize();
@@ -249,7 +249,7 @@ main ()
     std::cout << "Number of differences detected: " << herr << "\n";
   }
   //========================================================
-  
+
   // Clean up memory
   free(hA);
   free(hB);
@@ -258,6 +258,6 @@ main ()
   cudaFree(dC);
   cudaFree(dCs);
   cudaFree(derr);
-  
+
   return herr;
 }
