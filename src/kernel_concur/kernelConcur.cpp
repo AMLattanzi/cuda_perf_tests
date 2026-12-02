@@ -27,7 +27,7 @@ main ()
   // Number of streams
   const int nstream = 2;
   cudaStream_t streams[nstream];
-  
+
   // Matrix size on stream
   int nrows  = 1<<12;
   int ncols  = 1<<12;
@@ -56,7 +56,7 @@ main ()
   // Start timer
   cudaDeviceSynchronize();
   auto start = std::chrono::high_resolution_clock::now();
-  
+
   // NO STREAMS: Copy H2D, kernel, copy D2H
   //==============================================================
   cudaMemcpyAsync(d_mat, h_mat, size, cudaMemcpyHostToDevice);
@@ -71,7 +71,7 @@ main ()
   std::cout << "No concurrency compute time (ms): "
             << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
             << std::endl;
-  
+
   // Clean up
   cudaFree(d_mat);
 
@@ -85,7 +85,7 @@ main ()
   // Start timer
   cudaDeviceSynchronize();
   start = std::chrono::high_resolution_clock::now();
-  
+
   // USE STREAMS: Copy H2D, kernel, copy D2H
   //==============================================================
   for (int istream(0); istream < nstream; ++istream) {
@@ -104,7 +104,7 @@ main ()
   std::cout << "With concurrency compute time (ms): "
             << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
             << std::endl;
-  
+
   // Clean up
   for (int istream(0); istream < nstream; ++istream) {
     cudaFree(d_mats[istream]);

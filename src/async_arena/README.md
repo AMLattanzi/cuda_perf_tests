@@ -27,13 +27,10 @@ nsys-ui asyncArena.nsys-rep
 
 The following output is obtained on a single Tx 5070 GPU on a local machine.
 ```
-Collecting data...
-Number of cells: 1048576
-Number of threads: 1024
-Number of blocks: 1024
-Array size (MB): 8, iterations: 1000
-Alloc before loop (async arena)        time (us): 48947 (48.947 per iter)
-Alloc inside loop (async arena)        time (us): 49211 (49.211 per iter)
-Alloc inside loop (async, threshold 0) time (us): 2391480 (2391.48 per iter)
-Alloc inside loop (cudaMalloc/Free)    time (us): 1031416 (1031.42 per iter)
+Array size (MB): 16, iterations: 1000
+Alloc before loop (async arena)        time (us): 144545 (144.545 per iter)
+Alloc inside loop (async arena)        time (us): 143203 (143.203 per iter)
+Alloc inside loop (async, threshold 0) time (us): 1456273 (1456.27 per iter)
+Alloc outside loop (cudaMalloc/Free)    time (us): 116297 (116.297 per iter)
+Alloc inside loop (cudaMalloc/Free)    time (us): 922847 (922.847 per iter)
 ```

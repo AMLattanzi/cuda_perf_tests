@@ -84,14 +84,14 @@ matrixAddColShared (int nrow,
   // Global index owned by this thread
   int grow = blockDim.y * blockIdx.y + threadIdx.y;
   int gcol = blockDim.x * blockIdx.x + threadIdx.x;
-  
+
   // Shared memory index inside the block
   int srow = threadIdx.y;
   int scol = threadIdx.x;
 
   // Sum on each thread
   double sum = 0.;
-  
+
   // Loop over tiles
   int ntiley = (nrow+TILEY-1)/TILEY;
   for (int itiley(0); itiley<ntiley; ++itiley) {
@@ -120,7 +120,7 @@ matrixAddColShared (int nrow,
     for (int irow(0); irow<TILEY; ++irow) {
       sum += shared_A[irow][scol] + shared_B[irow][scol];
     }
-    
+
     // Sync the threads
     __syncthreads();
   }
@@ -142,14 +142,14 @@ matrixAddRowShared (int nrow,
   // Global index owned by this thread
   int grow = blockDim.y * blockIdx.y + threadIdx.y;
   int gcol = blockDim.x * blockIdx.x + threadIdx.x;
-  
+
   // Shared memory index inside the block
   int srow = threadIdx.y;
   int scol = threadIdx.x;
 
   // Sum on each thread
   double sum = 0.;
-  
+
   // Loop over tiles
   int ntilex = (ncol+TILEX-1)/TILEX;
   for (int itilex(0); itilex<ntilex; ++itilex) {
@@ -178,7 +178,7 @@ matrixAddRowShared (int nrow,
     for (int icol(0); icol<TILEX; ++icol) {
       sum += shared_A[srow][icol] + shared_B[srow][icol];
     }
-    
+
     // Sync the threads
     __syncthreads();
   }
@@ -232,7 +232,7 @@ main ()
   int nrow = 1<<12;
   int ncol = 1<<12;
   int m_size = nrow * ncol * sizeof(double);
-  
+
   // Allocate host data
   double* hA;
   double* hB;
@@ -259,7 +259,7 @@ main ()
 
   // Start timer
   auto start = std::chrono::high_resolution_clock::now();
-  
+
   // Launch the kernel
   dim3 block(TILEX,TILEY);
   dim3 grid((ncol + block.x - 1)/block.x, (nrow + block.y - 1)/block.y);
@@ -273,7 +273,7 @@ main ()
   std::cout << "Element matrix add compute time (ms): "
             << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
             << std::endl;
-  
+
   // Confirm solution
   int success = test_host_sol(nrow, ncol, hC);
 
@@ -306,7 +306,7 @@ main ()
   std::cout << "Sum matrix col shared compute time (ms): "
             << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
             << std::endl;
-  
+
   // Test row sum shared
   cudaDeviceSynchronize();
   start = std::chrono::high_resolution_clock::now();
@@ -316,7 +316,7 @@ main ()
   std::cout << "Sum matrix row shared compute time (ms): "
             << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
             << std::endl;
-  
+
   // Clean up memory
   free(hA);
   free(hB);
@@ -324,6 +324,6 @@ main ()
   cudaFree(dA);
   cudaFree(dB);
   cudaFree(dC);
-  
+
   return success;
 }

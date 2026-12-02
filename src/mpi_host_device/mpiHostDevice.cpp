@@ -79,14 +79,14 @@ main (int argc, char *argv[])
   // Default stream
   cudaStream_t stream;
   cudaStreamCreate(&stream);
-  
+
   // Init MPI
   MPI_Init(&argc, &argv);
-    
+
   // Rank ID
   MPI_Comm_rank(MPI_COMM_WORLD, &myRank);
 
-  
+
   // Host 2 Host transfer
   //==============================================================
   // Rank 0 populates
@@ -100,7 +100,7 @@ main (int argc, char *argv[])
   // Barrier
   MPI_Barrier(MPI_COMM_WORLD);
   auto start = std::chrono::high_resolution_clock::now();
-  
+
   // Rank 0 sends
   if (myRank == srcRank) {
     // Send the data
@@ -132,7 +132,7 @@ main (int argc, char *argv[])
   }
   //==============================================================
 
-  
+
   // Device 2 Device transfer w/ Host buffer
   //==============================================================
   memset(h_data, 0, size);
@@ -147,7 +147,7 @@ main (int argc, char *argv[])
   // Barrier
   cudaDeviceSynchronize();
   start = std::chrono::high_resolution_clock::now();
-  
+
   // Rank 0 sends
   if (myRank == srcRank) {
     // Send the data
@@ -211,7 +211,7 @@ main (int argc, char *argv[])
     MPI_Recv(d_data, n, MPI_DOUBLE, srcRank, tag, MPI_COMM_WORLD, &status);
     cudaDeviceSynchronize();
   }
-  
+
   // Verify data transferred
   if (myRank == destRank) {
     // Device
@@ -232,11 +232,11 @@ main (int argc, char *argv[])
   }
   //==============================================================
 
-  
+
   // Clean up
   free(h_data);
   cudaFree(d_data);
-  
+
   // Finalize
   MPI_Finalize();
 
