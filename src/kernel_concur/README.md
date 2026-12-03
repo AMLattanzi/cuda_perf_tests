@@ -19,9 +19,9 @@ work may be staggered as follows:
 
 The following output is obtained on a single A100 GPU on the NERSC Perlmutter machine.
 ```
-No concurrency compute time (us): 37
-With concurrency type 1 compute time (us): 25
-With concurrency type 2 compute time (us):
+No concurrency compute time (ms): 40
+With concurrency type 1 compute time (ms): 46
+With concurrency type 2 compute time (ms): 37
 ```
 
 To visualize the concurrency, one may utlize
