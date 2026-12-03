@@ -34,5 +34,5 @@ nsys-ui kernelConcur.nsys-rep
 ```
 to show
 <p align="center">
-  <img src="../../images/kernelConcur.png" alt="Concur Vis" width="400">
+  <img src="../../images/ProfKernelConcur.png" alt="Concur Vis" width="400">
 </p>
