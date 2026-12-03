@@ -19,6 +19,20 @@ work may be staggered as follows:
 
 The following output is obtained on a single A100 GPU on the NERSC Perlmutter machine.
 ```
-No concurrency compute time (ms): 37
-With concurrency compute time (ms): 25
+No concurrency compute time (ms): 40
+With concurrency type 1 compute time (ms): 46
+With concurrency type 2 compute time (ms): 37
 ```
+
+To visualize the concurrency, one may utlize
+```
+nsys profile -t cuda,nvtx -o kernelConcur ./kernelConcur.exe
+```
+and viewed with
+```
+nsys-ui kernelConcur.nsys-rep
+```
+to show
+<p align="center">
+  <img src="../../images/kernelConcur.png" alt="Concur Vis" width="400">
+</p>
